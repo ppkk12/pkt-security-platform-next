@@ -156,4 +156,24 @@ public static class UnifiedDiffPatcher
 
         return result;
     }
+    public static bool TryValidateDiffText(string diffText, out string? errorMessage)
+    {
+        try
+        {
+            AiPromptDefense.ValidateDiff(diffText, null);
+            var preview = ApplyPatch(string.Empty, diffText);
+            if (string.IsNullOrEmpty(preview.TargetPath))
+            {
+                errorMessage = preview.ErrorMessage ?? "Invalid diff header.";
+                return false;
+            }
+            errorMessage = null;
+            return true;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+            return false;
+        }
+    }
 }
