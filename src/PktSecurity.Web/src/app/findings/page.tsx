@@ -21,6 +21,24 @@ import {
 import { api } from '@/lib/api';
 import { FindingSummaryDto, FindingSeverity, FindingStatus, PagedResult } from '@/lib/types';
 
+/** 脆弱性検索クエリの型定義 */
+interface FindingFilterCriteria {
+  projectId?: string;
+  severity?: string;
+  status?: string;
+  isKev?: boolean;
+  keyword?: string;
+  cursor?: string;
+  limit: number;
+}
+
+/** トリアージ更新ダイアログの入力状態型定義 */
+interface TriageFormState {
+  finding: FindingSummaryDto | null;
+  status: FindingStatus;
+  reason: string;
+  submitting: boolean;
+}
 function FindingsContent() {
   const searchParams = useSearchParams();
   const initialProjectId = searchParams.get('projectId') || '';
